@@ -1,5 +1,6 @@
 import datetime
 import math
+from builtins import abs
 
 import yfinance as yf
 
@@ -116,9 +117,8 @@ def scan_for_put_candidates():
                 if not (MIN_DAYS <= days <= MAX_DAYS):
                     continue
 
-                puts = stock.option_chain(
-                    expiration
-                ).puts
+                # Fetch option chain and fill missing values with 0
+                puts = stock.option_chain(expiration).puts.fillna(0)
 
                 for _, put in puts.iterrows():
 
